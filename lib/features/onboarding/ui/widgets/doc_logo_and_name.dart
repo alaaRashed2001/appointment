@@ -1,5 +1,6 @@
+import 'package:appointment/core/constants/app_images.dart';
 import 'package:appointment/core/helpers/extentions/app_sizes.dart';
-import 'package:appointment/core/theming/styles.dart';
+import 'package:appointment/core/helpers/extentions/app_theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -12,12 +13,12 @@ class DocLogoAndName extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         SvgPicture.asset(
-          "assets/svgs/logo.svg",
+          AppImages.logo,
           width: context.width(38.0217399597168),
           height: context.height(38.0217399597168),
         ),
         context.addHorizontalSpace(8),
-        Text("Docdoc", style: TextStyles.font24Weight700),
+        Text("Docdoc", style: context.font24Weight700),
       ],
     );
   }

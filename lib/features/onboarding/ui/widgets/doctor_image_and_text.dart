@@ -1,5 +1,6 @@
+import 'package:appointment/core/constants/app_images.dart';
+import 'package:appointment/core/helpers/extentions/app_theme_extensions.dart';
 import 'package:appointment/core/helpers/extentions/opacity_of_color.dart';
-import 'package:appointment/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -10,7 +11,7 @@ class DoctorImageAndText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        SvgPicture.asset("assets/svgs/background_logo.svg"),
+        SvgPicture.asset(AppImages.backgroundLogo),
         Container(
           foregroundDecoration: BoxDecoration(
             gradient: LinearGradient(
@@ -20,7 +21,7 @@ class DoctorImageAndText extends StatelessWidget {
               colors: [Colors.white, Colors.white.changeOpacity(0.0)],
             ),
           ),
-          child: Image.asset("assets/images/doctor.png"),
+          child: Image.asset(AppImages.doctor),
         ),
         Positioned(
           bottom: 30,
@@ -29,7 +30,7 @@ class DoctorImageAndText extends StatelessWidget {
           child: Text(
             "Best Doctor Appointment App",
             textAlign: TextAlign.center,
-            style: TextStyles.font32BlueBold.copyWith(height: 1.4),
+            style: context.font32BlueBold.copyWith(height: 1.4),
           ),
         ),
       ],

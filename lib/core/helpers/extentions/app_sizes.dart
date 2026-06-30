@@ -3,22 +3,45 @@ import 'package:flutter/material.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey();
 final widthScreen = 300;
 
-extension AppSizeResponsive on num {
-  double get getWidth => MediaQuery.sizeOf(navigatorKey.currentContext!).width;
-  double get getHeight =>
-      MediaQuery.sizeOf(navigatorKey.currentContext!).height;
-  Widget get h => SizedBox(height: getHeight * (this / 844));
-  Widget get w => SizedBox(width: getWidth * (this / widthScreen));
-}
-
 extension FontExtension on num {
   double get sp {
-    final width = navigatorKey.currentContext!.getWidth;
+    // 1. نحاول جلب الـ context من الـ navigatorKey
+    final context = navigatorKey.currentContext;
+    double width;
+
+    if (context != null) {
+      // إذا كان التطبيق قد اشتغل تماماً، نأخذ العرض من الـ context
+      width = MediaQuery.sizeOf(context).width;
+    } else {
+      // 2. إذا كان التطبيق في مرحلة الإقلاع (البناء الأول للثيم)، نأخذ أبعاد الشاشة من النظام مباشرة
+      // لضمان عدم حدوث null check operator error
+      final window = WidgetsBinding.instance.platformDispatcher.views.first;
+      width = window.physicalSize.width / window.devicePixelRatio;
+    }
 
     final scale = width / widthScreen;
-
     return (this * scale).clamp(this * 0.9, this * 1.15);
   }
+}
+
+extension AppSizeResponsive on num {
+  // نقوم بتعديلها بنفس المنطق لحمايتها من الـ null في المستقبل
+  double get getWidth {
+    final context = navigatorKey.currentContext;
+    if (context != null) return MediaQuery.sizeOf(context).width;
+    final window = WidgetsBinding.instance.platformDispatcher.views.first;
+    return window.physicalSize.width / window.devicePixelRatio;
+  }
+
+  double get getHeight {
+    final context = navigatorKey.currentContext;
+    if (context != null) return MediaQuery.sizeOf(context).height;
+    final window = WidgetsBinding.instance.platformDispatcher.views.first;
+    return window.physicalSize.height / window.devicePixelRatio;
+  }
+
+  Widget get h => SizedBox(height: getHeight * (this / 844));
+  Widget get w => SizedBox(width: getWidth * (this / widthScreen));
 }
 
 extension AppSizes on BuildContext {

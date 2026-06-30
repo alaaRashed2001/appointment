@@ -1,7 +1,7 @@
 import 'package:appointment/core/helpers/extentions/app_sizes.dart';
 import 'package:appointment/core/routing/app_router.dart';
 import 'package:appointment/core/routing/routes.dart';
-import 'package:appointment/core/theming/app_color.dart';
+import 'package:appointment/core/theming/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class DocApp extends StatelessWidget {
@@ -14,11 +14,7 @@ class DocApp extends StatelessWidget {
       title: 'Appointment App',
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey,
-      theme: ThemeData(
-        useMaterial3: true,
-        primaryColor: AppColor.primaryColor,
-        scaffoldBackgroundColor: Colors.white,
-      ),
+      theme: AppTheme.lightTheme,
       initialRoute: Routes.onBoardingScreen,
       onGenerateRoute: appRouter.generateRoute,
     );
